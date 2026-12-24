@@ -73,57 +73,6 @@ export default function BaseTerminal({
         </div>
       </div>
 
-      {/* Menu Bar */}
-      <div style={{ 
-        display: 'flex', 
-        gap: 0, 
-        padding: '2px 8px', 
-        background: '#F0F0F0',
-        borderBottom: '1px solid #CCCCCC',
-        fontSize: '11px'
-      }}>
-        <button style={{
-          padding: '4px 12px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          fontFamily: 'Arial, Tahoma, sans-serif',
-          fontSize: '11px'
-        }}>File</button>
-        <button style={{
-          padding: '4px 12px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          fontFamily: 'Arial, Tahoma, sans-serif',
-          fontSize: '11px'
-        }}>Edit</button>
-        <button style={{
-          padding: '4px 12px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          fontFamily: 'Arial, Tahoma, sans-serif',
-          fontSize: '11px'
-        }}>Controls</button>
-        <button style={{
-          padding: '4px 12px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          fontFamily: 'Arial, Tahoma, sans-serif',
-          fontSize: '11px'
-        }}>Reports</button>
-        <button style={{
-          padding: '4px 12px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          fontFamily: 'Arial, Tahoma, sans-serif',
-          fontSize: '11px'
-        }}>Help</button>
-      </div>
-
       {/* Tabs */}
       {tabs.length > 0 && (
         <div className="terminal-tabs">

@@ -20,6 +20,7 @@ import SchoolTerminal from './components/terminals/terminals/SchoolTerminal';
 import UniversityTerminal from './components/terminals/terminals/UniversityTerminal';
 import CityHallTerminal from './components/terminals/terminals/CityHallTerminal';
 import ControlTerminal from './components/terminals/terminals/ControlTerminal';
+import TerminalModal from './components/terminals/TerminalModal';
 
 const CATEGORY_TERMINAL_MAP = {
   airport: AirportTerminal,
@@ -205,7 +206,10 @@ function App() {
 
   const allAssets = useMemo(() => {
     const merged = new Map();
-    [...SEED_ASSETS, ...locations.map(normalizeLocation)].forEach(asset => {
+    // The seed list and locations.json overlap; keep the richer seed entry.
+    const seedNames = new Set(SEED_ASSETS.map(asset => asset.name));
+    const extra = locations.map(normalizeLocation).filter(asset => !seedNames.has(asset.name));
+    [...SEED_ASSETS, ...extra].forEach(asset => {
       merged.set(asset.id, asset);
     });
     return [...merged.values()];
@@ -317,21 +321,21 @@ function App() {
                   />
                 )}
                 <MapViewportController />
-                <LocationMarkers onSelect={handleSelectLocation} locations={displayedLocations} filters={filters} />
+                <LocationMarkers onSelect={handleSelectLocation} locations={displayedLocations} filters={filters} onOpenTerminal={location => setTerminalAsset(normalizeLocation(location))} />
                 <StationMarkers />
               </MapContainer>
             </div>
           )}
         </div>
 
-        <div style={{ flex: 1, minWidth: 290, background: '#F7F9FB', border: '1px solid #CCCCCC', padding: 0, height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div style={{ flex: 1, minWidth: 290, background: '#F7F9FB', border: '1px solid #CCCCCC', padding: 0, height: '100%', overflowY: 'auto' }}>
           <AssetDrawer
             asset={selectedAsset}
             open={Boolean(selectedAsset)}
             onClose={handleCloseAssetDrawer}
             onOpenTerminal={setTerminalAsset}
           />
-          <div style={{ padding: 16, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <LayerManager activeLayers={activeLayers} onToggle={handleToggleEnterpriseLayer} />
             <div style={{ border: '1px solid #CCCCCC', background: '#FFFFFF', padding: 16 }}>
               <Typography sx={{ fontSize: '12px', fontWeight: 'bold', color: '#003366', mb: 1.5 }}>
@@ -386,19 +390,26 @@ function App() {
     );
   }
 
+  const closeTerminal = () => setTerminalAsset(null);
+
+  // Escape closes the terminal first, then the console.
+  const handleRequestClose = () => {
+    if (terminalAsset) {
+      closeTerminal();
+    } else {
+      setModalIsOpen(false);
+    }
+  };
+
   function renderTerminal() {
     if (!terminalAsset) {
       return null;
     }
-    const TerminalComponent = CATEGORY_TERMINAL_MAP[terminalAsset.category];
-    if (!TerminalComponent) {
-      return null;
-    }
+    const TerminalComponent = CATEGORY_TERMINAL_MAP[terminalAsset.category] || ControlTerminal;
     return (
-      <TerminalComponent
-        location={terminalAsset}
-        onClose={() => setTerminalAsset(null)}
-      />
+      <TerminalModal isOpen onClose={closeTerminal}>
+        <TerminalComponent location={terminalAsset} onClose={closeTerminal} />
+      </TerminalModal>
     );
   }
 
@@ -409,7 +420,7 @@ function App() {
       </div>
       <Modal
         isOpen={modalIsOpen}
-        onRequestClose={() => setModalIsOpen(false)}
+        onRequestClose={handleRequestClose}
         className="hive-mind-modal"
         overlayClassName="hive-mind-overlay"
         contentLabel="Infrastructure Monitoring System"
@@ -442,8 +453,8 @@ function App() {
           <span>Operator: Administrator | Status: CONNECTED</span>
           <span>{displayedLocations.length} Assets | {new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</span>
         </div>
+        {renderTerminal()}
       </Modal>
-      {renderTerminal()}
       <ToastContainer
         position="top-right"
         autoClose={3000}

@@ -48,8 +48,8 @@ export default function EnergyTerminal({ location, onClose }) {
     const interval = setInterval(() => {
       setTotalOutput(_prev => Math.max(0, _prev + (Math.random() - 0.5) * 100));
       setGridLoad(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 3)));
-      setVoltage(_prev => 395 + Math.random() * 10);
-      setFrequency(_prev => 49.9 + Math.random() * 0.2);
+      setVoltage(() => 395 + Math.random() * 10);
+      setFrequency(() => 49.9 + Math.random() * 0.2);
       setCurrentDemand(_prev => Math.max(0, _prev + (Math.random() - 0.5) * 50));
       setGridStability(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 2)));
       setBatteryCharge(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 1)));

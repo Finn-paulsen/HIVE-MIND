@@ -93,6 +93,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
         backgroundColor: '#FFFFFF',
         minHeight: 260,
         width: '100%',
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
       }}

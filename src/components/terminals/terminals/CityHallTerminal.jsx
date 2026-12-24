@@ -40,7 +40,7 @@ export default function CityHallTerminal({ location, onClose }) {
       setPermitsIssued(_prev => _prev + Math.floor(Math.random() * 2));
       setRecordsAccessed(_prev => _prev + Math.floor(Math.random() * 10));
       setDatabaseLoad(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 5)));
-      setTemperature(_prev => 21 + Math.random() * 2);
+      setTemperature(() => 21 + Math.random() * 2);
       setOccupancy(_prev => Math.max(0, Math.min(500, _prev + Math.floor(Math.random() * 10 - 5))));
     }, 4000);
 

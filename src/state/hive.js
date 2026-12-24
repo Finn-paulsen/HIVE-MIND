@@ -3,12 +3,14 @@ import { create } from 'zustand';
 const DEFAULT_ACTIVE_LAYERS = {
   airports: true,
   rail: true,
+  banks: true,
   energy: true,
   datacenters: true,
   power: true,
   water: true,
   hospital: true,
   police: true,
+  military: true,
 };
 
 export const useHiveStore = create(set => ({

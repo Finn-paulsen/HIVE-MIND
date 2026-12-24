@@ -44,7 +44,7 @@ export default function FireStationTerminal({ location, onClose }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveAlarms(_prev => Math.max(0, Math.min(10, _prev + Math.floor(Math.random() * 3 - 1))));
-      setResponseTime(_prev => 3 + Math.random() * 3);
+      setResponseTime(() => 3 + Math.random() * 3);
       setWaterSupply(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 2)));
       setFoamAgent(_prev => Math.max(0, Math.min(100, _prev + (Math.random() - 0.5) * 1)));
     }, 5000);

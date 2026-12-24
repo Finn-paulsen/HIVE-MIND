@@ -1,50 +1,43 @@
-# HIVE-MIND — Geospatial Intelligence Platform
+# HIVE-MIND
 
-A professional, enterprise-grade geospatial intelligence map application for monitoring infrastructure, public facilities, and critical assets across Europe. Built with React, Vite, Leaflet, and MUI.
+A map of 200 infrastructure sites, mostly in Germany, with a simulated control panel for each building type. A hobby project built with React, Leaflet, MUI and Zustand. The interface is in German.
 
-> **Note:** This system is a monitoring and visualization tool only. No real-world intrusive access, unauthorized connectivity, or live system manipulation is implemented or intended.
+![Map with clustered sites, search, filters and layer list](docs/screenshot.png)
 
----
+> **Everything is simulated.** The gauges show made-up numbers. There is no connection to any real system.
 
-## Architecture Overview
+## What it does
 
-```
-src/
-├── App.jsx                  # Application shell + modal layout
-├── audit/
-│   └── auditLogger.js       # Typed event logging (search, layer, asset)
-├── assets/
-│   └── AssetDrawer.jsx      # Asset detail side panel with skeleton states
-├── data/
-│   └── assets.js            # Normalized Asset type + SEED_ASSETS (25+ entries)
-├── map/
-│   └── LayerManager.jsx     # Layer toggle UI driven by categories
-├── search/
-│   ├── SearchBar.jsx        # Unified search: text + coordinates + codes
-│   └── coordinateParser.js  # Pure coordinate parsing utilities
-├── state/
-│   └── hive.js              # Zustand global state (assets, layers, map focus)
-├── ui/
-│   └── delays.js            # Artificial delay utilities (400–1200ms jitter)
-└── components/              # Map rendering components (markers, heatmap, etc.)
-```
+- **Map** with clustered markers, heatmap, connection lines and optional overlays for borders, roads, railways and topography
+- **Search** by name, airport code or coordinates
+- **Filters** by building type, status and country, plus CSV export
+- **17 control panels**, from power plant to town hall, with gauges, switches and tabs
 
----
-
-## Running the Application
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-The app opens as a modal via the brain icon. Click it to access the infrastructure monitoring system.
+Open the address shown in the terminal and click the brain. `npm run build` creates the production version, `npm run lint` checks the code.
 
----
+## Where things are
 
-## Search Parsing
+| Path | Content |
+|------|---------|
+| `src/App.jsx` | Layout, map, filtering |
+| `src/components/terminals/` | Control panels and their gauges and switches |
+| `src/search/` | Search field and coordinate parser |
+| `src/assets/AssetDrawer.jsx` | Site details |
+| `src/state/hive.js` | Shared state |
+| `public/data/locations.json`, `src/data/assets.js` | The sites |
 
-The unified `SearchBar` supports three query modes:
+To add a site, add an entry to `public/data/locations.json`.
+
+## Search
+
+The search field understands:
 
 | Mode | Example | Behavior |
 |------|---------|----------|
@@ -101,54 +94,6 @@ Assets are defined in `src/data/assets.js` with the following normalized structu
 
 The `normalizeLocation()` helper converts the legacy `locations.json` format to this schema.
 
----
+## Map data
 
-## Audit / Event Scaffolding
-
-`src/audit/auditLogger.js` provides a lightweight, extensible audit system:
-
-```js
-import { logEvent, AUDIT_EVENTS } from './audit/auditLogger';
-
-logEvent(AUDIT_EVENTS.SEARCH_EXECUTED, { query: 'LHR', resultCount: 3 });
-logEvent(AUDIT_EVENTS.ASSET_OPENED, { assetId: 'airport-lhr', assetName: 'London Heathrow' });
-logEvent(AUDIT_EVENTS.LAYER_TOGGLED, { layer: 'airports', active: false });
-```
-
-Events are:
-- Logged to the browser console in development mode
-- Stored in a bounded in-memory ring buffer (last 100 events)
-- Accessible via the `useAuditLog()` React hook
-
-The API is designed for future backend integration — swap the `logEvent` internals to POST to your audit endpoint.
-
----
-
-## UX Delay Utility
-
-`src/ui/delays.js` provides controlled delays to ensure transitions feel deliberate rather than instant:
-
-```js
-import { simulatedDelay, quickDelay } from './ui/delays';
-
-await simulatedDelay(400, 1200); // 400–1200 ms bounded jitter
-await quickDelay();              // 200–400 ms
-```
-
-Used in `AssetDrawer` to show skeleton state before revealing asset details.
-
----
-
-## Phase 2 Follow-ups (Simulation Layer)
-
-The following features are scoped for Phase 2 and are **not** implemented here:
-
-- Simulation engine (state machine: QUEUED → RESOLVING → HANDSHAKE → SESSION_ESTABLISHED)
-- Pseudo-terminal overlay with asset-specific scripted command flows
-- Simulated telemetry feeds (mock metrics, event streams)
-- "Start Simulation Session" action in the asset drawer
-- Timeline / playback mode
-- Entity relationship graph (operator → asset → supplier links)
-- Case management (notes, tasks, attachments)
-- Report export (PDF / JSON)
-- Watchlists and alert rules
+Satellite images and overlays by Esri. Railway layer by OpenRailwayMap (CC-BY-SA 2.0), based on data from OpenStreetMap contributors.

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import axios from 'axios';
 import { useHiveStore } from './state/hive';
 import { Alert, Button, Checkbox, FormControlLabel, Typography } from '@mui/material';
 import Modal from 'react-modal';
@@ -79,6 +78,9 @@ import { LayerManager } from './map/LayerManager';
 import { SearchBar } from './search/SearchBar';
 
 import 'leaflet/dist/leaflet.css';
+import 'react-leaflet-cluster/dist/assets/MarkerCluster.css';
+import 'react-leaflet-cluster/dist/assets/MarkerCluster.Default.css';
+import './map/leafletIcons';
 import './App.css';
 
 Modal.setAppElement('#root');
@@ -167,9 +169,15 @@ function App() {
   const [terminalAsset, setTerminalAsset] = useState(null);
 
   useEffect(() => {
-    axios.get('/data/locations.json')
+    fetch('/data/locations.json')
       .then(res => {
-        setLocations(res.data);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
+      .then(data => {
+        setLocations(data);
         setLoadingLocations(false);
       })
       .catch(() => {

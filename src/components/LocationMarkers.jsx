@@ -1,28 +1,7 @@
-import { useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import MarkerClusterGroup from 'react-leaflet-cluster';
 import { FaBolt, FaBuilding, FaServer } from 'react-icons/fa';
 import { Button, Typography, Divider } from '@mui/material';
-
-// Terminal Components
-import TerminalModal from './terminals/TerminalModal';
-import PowerPlantTerminal from './terminals/terminals/PowerPlantTerminal';
-import AirportTerminal from './terminals/terminals/AirportTerminal';
-import MilitaryBaseTerminal from './terminals/terminals/MilitaryBaseTerminal';
-import ServerFarmTerminal from './terminals/terminals/ServerFarmTerminal';
-import WaterTreatmentTerminal from './terminals/terminals/WaterTreatmentTerminal';
-import HospitalTerminal from './terminals/terminals/HospitalTerminal';
-import FireStationTerminal from './terminals/terminals/FireStationTerminal';
-import PoliceStationTerminal from './terminals/terminals/PoliceStationTerminal';
-import GovernmentTerminal from './terminals/terminals/GovernmentTerminal';
-import SchoolTerminal from './terminals/terminals/SchoolTerminal';
-import CityHallTerminal from './terminals/terminals/CityHallTerminal';
-import BridgeTerminal from './terminals/terminals/BridgeTerminal';
-import PortTerminal from './terminals/terminals/PortTerminal';
-import EnergyTerminal from './terminals/terminals/EnergyTerminal';
-import MetroTerminal from './terminals/terminals/MetroTerminal';
-import UniversityTerminal from './terminals/terminals/UniversityTerminal';
-import ControlTerminal from './terminals/terminals/ControlTerminal';
 
 const typeIcon = {
   power: <FaBolt color="#2a4a7b" />,
@@ -70,51 +49,10 @@ const buttonLabel = {
   control: 'Kontrollzentrum öffnen',
 };
 
-export function LocationMarkers({ typeFilter, locations, filters, onSelect }) {
-  const [terminalOpen, setTerminalOpen] = useState(false);
-  const [selectedFacility, setSelectedFacility] = useState(null);
-
+export function LocationMarkers({ typeFilter, locations, filters, onSelect, onOpenTerminal }) {
   const handleOpenTerminal = (location) => {
-    setSelectedFacility(location);
-    setTerminalOpen(true);
     onSelect?.(location);
-  };
-
-  const handleCloseTerminal = () => {
-    setTerminalOpen(false);
-    setSelectedFacility(null);
-  };
-
-  const renderTerminal = () => {
-    if (!selectedFacility) return null;
-
-    const terminalComponents = {
-      power: PowerPlantTerminal,
-      airport: AirportTerminal,
-      base: MilitaryBaseTerminal,
-      server: ServerFarmTerminal,
-      water: WaterTreatmentTerminal,
-      hospital: HospitalTerminal,
-      fire: FireStationTerminal,
-      police: PoliceStationTerminal,
-      gov: GovernmentTerminal,
-      school: SchoolTerminal,
-      cityhall: CityHallTerminal,
-      bridge: BridgeTerminal,
-      port: PortTerminal,
-      energy: EnergyTerminal,
-      metro: MetroTerminal,
-      university: UniversityTerminal,
-      control: ControlTerminal,
-    };
-
-    const TerminalComponent = terminalComponents[selectedFacility.type] || ControlTerminal;
-
-    return (
-      <TerminalModal isOpen={terminalOpen} onClose={handleCloseTerminal}>
-        <TerminalComponent location={selectedFacility} onClose={handleCloseTerminal} />
-      </TerminalModal>
-    );
+    onOpenTerminal?.(location);
   };
 
   const filtered = (locations || []).filter(loc => {
@@ -208,7 +146,6 @@ export function LocationMarkers({ typeFilter, locations, filters, onSelect }) {
           </Marker>
         ))}
       </MarkerClusterGroup>
-      {renderTerminal()}
     </>
   );
 }

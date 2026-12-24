@@ -42,7 +42,7 @@ export default function GovernmentTerminal({ location, onClose }) {
       setBadgesActive((_prev) => Math.max(0, _prev + Math.floor(Math.random() * 10 - 5)));
       setActiveCalls((_prev) => Math.max(0, _prev + Math.floor(Math.random() * 3 - 1)));
       setDocumentsProcessed((_prev) => _prev + Math.floor(Math.random() * 5));
-      setServerRoomTemp((_prev) => 20 + Math.random() * 4);
+      setServerRoomTemp(() => 20 + Math.random() * 4);
     }, 3000);
 
     return () => clearInterval(interval);

@@ -42,9 +42,16 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const debounceRef = useRef(null);
+  const skipSearchRef = useRef(false);
   const rootRef = useRef(null);
 
   useEffect(() => {
+    // Filling the field with the chosen result must not reopen the list.
+    if (skipSearchRef.current) {
+      skipSearchRef.current = false;
+      return undefined;
+    }
+
     if (!inputValue.trim()) {
       return undefined;
     }
@@ -165,6 +172,8 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
     }
 
     onSelectAsset(option.value);
+    skipSearchRef.current = option.value.name !== inputValue;
+    setLoading(false);
     setInputValue(option.value.name);
     setSearchQuery(option.value.name);
     setDebouncedQuery(option.value.name);

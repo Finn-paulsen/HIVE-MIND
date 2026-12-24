@@ -401,13 +401,14 @@ const CATEGORY_MAP = {
   fire: 'fire',
   police: 'police',
   school: 'school',
-  cityhall: 'government',
+  cityhall: 'cityhall',
   bridge: 'bridge',
   port: 'port',
   energy: 'energy',
   university: 'university',
   power: 'power',
   base: 'military',
+  control: 'control',
 };
 
 const SOURCE_MAP = {

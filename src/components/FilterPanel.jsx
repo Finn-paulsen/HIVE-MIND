@@ -61,7 +61,7 @@ const COUNTRY_OPTIONS = [
 ];
 
 export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount }) {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
   const handleTypeChange = (event) => {
     const value = event.target.value;
@@ -114,7 +114,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
         onClick={() => setExpanded(!expanded)}
       >
         <Typography variant="h6" sx={{ fontSize: '11px', fontWeight: 'bold', fontFamily: 'Arial, Tahoma, sans-serif', textTransform: 'uppercase' }}>
-          Facility Filter
+          Facility Filter ({filteredCount} / {totalCount})
         </Typography>
         <IconButton size="small" sx={{ color: 'white', width: 20, height: 20 }}>
           {expanded ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
@@ -122,7 +122,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
       </Box>
       
       <Collapse in={expanded}>
-        <Box sx={{ p: 2, backgroundColor: '#FFFFFF' }}>
+        <Box sx={{ p: 1.5, backgroundColor: '#FFFFFF', display: 'grid', gridAutoFlow: 'column', gridTemplateRows: 'auto auto', gridAutoColumns: 'minmax(0, 1fr)', columnGap: 1.5, alignItems: 'center' }}>
           {/* Search Field */}
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
             Search:
@@ -133,7 +133,6 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
             value={filters.search}
             onChange={handleSearchChange}
             sx={{ 
-              mb: 2,
               '& .MuiOutlinedInput-root': {
                 borderRadius: 0,
                 fontSize: '11px',
@@ -148,7 +147,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
             Building Type:
           </Typography>
-          <FormControl fullWidth size="small" sx={{ mb: 2 }}>
+          <FormControl fullWidth size="small">
             <Select
               multiple
               value={filters.types}
@@ -180,7 +179,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
             Operational Status:
           </Typography>
-          <FormControl fullWidth size="small" sx={{ mb: 2 }}>
+          <FormControl fullWidth size="small">
             <Select
               multiple
               value={filters.statuses}
@@ -212,7 +211,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
             Region:
           </Typography>
-          <FormControl fullWidth size="small" sx={{ mb: 2 }}>
+          <FormControl fullWidth size="small">
             <Select
               multiple
               value={filters.countries}
@@ -249,6 +248,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
               startIcon={<Clear />}
               onClick={handleClearAll}
               sx={{ 
+                gridRow: 2,
                 color: '#003366', 
                 borderColor: '#CCCCCC',
                 borderRadius: 0,

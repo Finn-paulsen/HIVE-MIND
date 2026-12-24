@@ -12,12 +12,34 @@ import StatusBoard from '../controls/StatusBoard';
 import AuditLog from '../controls/AuditLog';
 import SaveRevertButtons from '../controls/SaveRevertButtons';
 
+// Rod position determines core temperature and neutron flux.
+const tempForRods = (position) => 250 + position * 10;
+const fluxForRods = (position) => position * 1.2;
+
+const INITIAL_RODS = 65;
+const INITIAL_BREAKERS = {
+  main: true,
+  backup: false,
+  grid1: true,
+  grid2: true,
+  grid3: false
+};
+const INITIAL_STATE = {
+  coreTemp: tempForRods(INITIAL_RODS),
+  controlRodPosition: INITIAL_RODS,
+  neutronFlux: fluxForRods(INITIAL_RODS),
+  coolantPressure: 155,
+  turbineRPM: 3000,
+  powerOutput: 1200,
+  circuitBreakers: INITIAL_BREAKERS
+};
+
 export default function PowerPlantTerminal({ location, onClose }) {
   const [activeTab, setActiveTab] = useState('reactor');
   
   // Track changes for save/revert functionality
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [savedState, setSavedState] = useState(null);
+  const [savedState, setSavedState] = useState(INITIAL_STATE);
   const [auditLog, setAuditLog] = useState([
     {
       timestamp: new Date().toLocaleTimeString(),
@@ -28,28 +50,24 @@ export default function PowerPlantTerminal({ location, onClose }) {
   ]);
   
   // Reactor state
-  const [coreTemp, setCoreTemp] = useState(320);
-  const [controlRodPosition, setControlRodPosition] = useState(65);
-  const [neutronFlux, setNeutronFlux] = useState(75);
-  const [coolantPressure, setCoolantPressure] = useState(155);
+  const [coreTemp, setCoreTemp] = useState(INITIAL_STATE.coreTemp);
+  const [controlRodPosition, setControlRodPosition] = useState(INITIAL_RODS);
+  const [neutronFlux, setNeutronFlux] = useState(INITIAL_STATE.neutronFlux);
+  const [coolantPressure, setCoolantPressure] = useState(INITIAL_STATE.coolantPressure);
   const [radiationLevel, setRadiationLevel] = useState(0.5);
   
   // Turbine state
-  const [turbineRPM, setTurbineRPM] = useState(3000);
+  const [turbineRPM, setTurbineRPM] = useState(INITIAL_STATE.turbineRPM);
   const [steamPressure, setSteamPressure] = useState(180);
   const [generatorFreq, setGeneratorFreq] = useState(50.0);
   const [vibrationLevel, setVibrationLevel] = useState(2.5);
+  const [coolantFlow, setCoolantFlow] = useState(100);
+  const [steamTemp, setSteamTemp] = useState(475);
   
   // Grid state
-  const [powerOutput, setPowerOutput] = useState(1200);
+  const [powerOutput, setPowerOutput] = useState(INITIAL_STATE.powerOutput);
   const [gridVoltage, setGridVoltage] = useState(400);
-  const [circuitBreakers, setCircuitBreakers] = useState({
-    main: true,
-    backup: false,
-    grid1: true,
-    grid2: true,
-    grid3: false
-  });
+  const [circuitBreakers, setCircuitBreakers] = useState(INITIAL_BREAKERS);
   
   // Emergency state
   const [emergencyMode, setEmergencyMode] = useState(false);
@@ -70,6 +88,8 @@ export default function PowerPlantTerminal({ location, onClose }) {
         setSteamPressure(prev => prev + (Math.random() - 0.5) * 2);
         setGeneratorFreq(49.9 + Math.random() * 0.2);
         setVibrationLevel(2 + Math.random() * 1);
+        setCoolantFlow(50 + Math.random() * 100);
+        setSteamTemp(450 + Math.random() * 50);
         
         setPowerOutput(prev => prev + (Math.random() - 0.5) * 20);
         setGridVoltage(395 + Math.random() * 10);
@@ -78,21 +98,6 @@ export default function PowerPlantTerminal({ location, onClose }) {
 
     return () => clearInterval(interval);
   }, [emergencyMode]);
-
-  // Control rod position directly affects temperature and flux
-  // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
-  useEffect(() => {
-    const newTemp = emergencyMode ? 100 : 250 + (controlRodPosition * 10);
-    const newFlux = emergencyMode ? 0 : controlRodPosition * 1.2;
-    
-    // Only update if values changed significantly
-    if (Math.abs(coreTemp - newTemp) > 0.1) {
-      setCoreTemp(newTemp);
-    }
-    if (Math.abs(neutronFlux - newFlux) > 0.1) {
-      setNeutronFlux(newFlux);
-    }
-  }, [controlRodPosition, emergencyMode]);
 
   // Helper function to add audit log entry
   const addLogEntry = (message, type = 'info') => {
@@ -133,9 +138,9 @@ export default function PowerPlantTerminal({ location, onClose }) {
   // Revert to saved state
   const revertToSavedState = () => {
     if (savedState) {
-      setCoreTemp(savedState.coreTemp);
+      setCoreTemp(emergencyMode ? 100 : savedState.coreTemp);
       setControlRodPosition(savedState.controlRodPosition);
-      setNeutronFlux(savedState.neutronFlux);
+      setNeutronFlux(emergencyMode ? 0 : savedState.neutronFlux);
       setCoolantPressure(savedState.coolantPressure);
       setTurbineRPM(savedState.turbineRPM);
       setPowerOutput(savedState.powerOutput);
@@ -144,21 +149,6 @@ export default function PowerPlantTerminal({ location, onClose }) {
       addLogEntry('Configuration reverted to last saved state', 'warning');
     }
   };
-
-  // Initialize saved state on mount with initial values
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    const initialState = {
-      coreTemp,
-      controlRodPosition,
-      neutronFlux,
-      coolantPressure,
-      turbineRPM,
-      powerOutput,
-      circuitBreakers
-    };
-    setSavedState(initialState);
-  }, []);
 
   const tabs = [
     { id: 'reactor', label: 'Reaktorkern' },
@@ -171,6 +161,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
     setEmergencyMode(true);
     setControlRodPosition(0);
     setCoreTemp(100);
+    setNeutronFlux(0);
     setPowerOutput(0);
     setCircuitBreakers({
       main: false,
@@ -194,6 +185,8 @@ export default function PowerPlantTerminal({ location, onClose }) {
 
   const handleControlRodChange = (newValue) => {
     setControlRodPosition(newValue);
+    setCoreTemp(tempForRods(newValue));
+    setNeutronFlux(fluxForRods(newValue));
     setHasUnsavedChanges(true);
     addLogEntry(`Control rod position set to ${newValue}%`);
   };
@@ -320,7 +313,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
       />
 
       <AnalogGauge
-        value={50 + Math.random() * 100}
+        value={coolantFlow}
         min={0}
         max={200}
         unit="l/s"
@@ -522,7 +515,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
       />
 
       <AnalogGauge
-        value={450 + Math.random() * 50}
+        value={steamTemp}
         min={0}
         max={600}
         unit="°C"

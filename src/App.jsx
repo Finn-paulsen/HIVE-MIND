@@ -1,44 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useHiveStore } from './state/hive';
 import { Alert, Button, Checkbox, FormControlLabel, Typography } from '@mui/material';
 import Modal from 'react-modal';
-import AirportTerminal from './components/terminals/terminals/AirportTerminal';
-import PowerPlantTerminal from './components/terminals/terminals/PowerPlantTerminal';
-import HospitalTerminal from './components/terminals/terminals/HospitalTerminal';
-import PoliceStationTerminal from './components/terminals/terminals/PoliceStationTerminal';
-import MilitaryBaseTerminal from './components/terminals/terminals/MilitaryBaseTerminal';
-import ServerFarmTerminal from './components/terminals/terminals/ServerFarmTerminal';
-import WaterTreatmentTerminal from './components/terminals/terminals/WaterTreatmentTerminal';
-import EnergyTerminal from './components/terminals/terminals/EnergyTerminal';
-import GovernmentTerminal from './components/terminals/terminals/GovernmentTerminal';
-import FireStationTerminal from './components/terminals/terminals/FireStationTerminal';
-import PortTerminal from './components/terminals/terminals/PortTerminal';
-import BridgeTerminal from './components/terminals/terminals/BridgeTerminal';
-import MetroTerminal from './components/terminals/terminals/MetroTerminal';
-import SchoolTerminal from './components/terminals/terminals/SchoolTerminal';
-import UniversityTerminal from './components/terminals/terminals/UniversityTerminal';
-import CityHallTerminal from './components/terminals/terminals/CityHallTerminal';
-import ControlTerminal from './components/terminals/terminals/ControlTerminal';
 import TerminalModal from './components/terminals/TerminalModal';
 
+// Each control panel is its own chunk and loads when it is first opened.
 const CATEGORY_TERMINAL_MAP = {
-  airport: AirportTerminal,
-  power: PowerPlantTerminal,
-  hospital: HospitalTerminal,
-  police: PoliceStationTerminal,
-  military: MilitaryBaseTerminal,
-  datacenter: ServerFarmTerminal,
-  water: WaterTreatmentTerminal,
-  energy: EnergyTerminal,
-  government: GovernmentTerminal,
-  fire: FireStationTerminal,
-  port: PortTerminal,
-  bridge: BridgeTerminal,
-  metro: MetroTerminal,
-  school: SchoolTerminal,
-  university: UniversityTerminal,
-  cityhall: CityHallTerminal,
-  control: ControlTerminal,
+  airport: lazy(() => import('./components/terminals/terminals/AirportTerminal')),
+  power: lazy(() => import('./components/terminals/terminals/PowerPlantTerminal')),
+  hospital: lazy(() => import('./components/terminals/terminals/HospitalTerminal')),
+  police: lazy(() => import('./components/terminals/terminals/PoliceStationTerminal')),
+  military: lazy(() => import('./components/terminals/terminals/MilitaryBaseTerminal')),
+  datacenter: lazy(() => import('./components/terminals/terminals/ServerFarmTerminal')),
+  water: lazy(() => import('./components/terminals/terminals/WaterTreatmentTerminal')),
+  energy: lazy(() => import('./components/terminals/terminals/EnergyTerminal')),
+  government: lazy(() => import('./components/terminals/terminals/GovernmentTerminal')),
+  fire: lazy(() => import('./components/terminals/terminals/FireStationTerminal')),
+  port: lazy(() => import('./components/terminals/terminals/PortTerminal')),
+  bridge: lazy(() => import('./components/terminals/terminals/BridgeTerminal')),
+  metro: lazy(() => import('./components/terminals/terminals/MetroTerminal')),
+  school: lazy(() => import('./components/terminals/terminals/SchoolTerminal')),
+  university: lazy(() => import('./components/terminals/terminals/UniversityTerminal')),
+  cityhall: lazy(() => import('./components/terminals/terminals/CityHallTerminal')),
+  control: lazy(() => import('./components/terminals/terminals/ControlTerminal')),
 };
 
 function jsonToCsv(data) {
@@ -412,10 +396,12 @@ function App() {
     if (!terminalAsset) {
       return null;
     }
-    const TerminalComponent = CATEGORY_TERMINAL_MAP[terminalAsset.category] || ControlTerminal;
+    const TerminalComponent = CATEGORY_TERMINAL_MAP[terminalAsset.category] || CATEGORY_TERMINAL_MAP.control;
     return (
       <TerminalModal isOpen onClose={closeTerminal}>
-        <TerminalComponent location={terminalAsset} onClose={closeTerminal} />
+        <Suspense fallback={<div className="terminal-modal-content" />}>
+          <TerminalComponent location={terminalAsset} onClose={closeTerminal} />
+        </Suspense>
       </TerminalModal>
     );
   }

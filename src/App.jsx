@@ -285,7 +285,6 @@ function App() {
                 style={{ height: '100%', width: '100%' }}
                 scrollWheelZoom
                 zoomControl
-                attributionControl={false}
               >
                 <TileLayer
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
@@ -316,7 +315,7 @@ function App() {
                   <TileLayer
                     url="https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png"
                     opacity={0.7}
-                    attribution="&copy; OpenRailwayMap contributors"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Style: <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA 2.0</a> <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a>'
                   />
                 )}
                 {showConnections && <LocationConnections locations={displayedLocations} />}

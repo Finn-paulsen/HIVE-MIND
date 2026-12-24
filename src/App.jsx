@@ -330,36 +330,36 @@ function App() {
             <LayerManager activeLayers={activeLayers} onToggle={handleToggleEnterpriseLayer} />
             <div style={{ border: '1px solid #CCCCCC', background: '#FFFFFF', padding: 16 }}>
               <Typography sx={{ fontSize: '12px', fontWeight: 'bold', color: '#003366', mb: 1.5 }}>
-                Map Overlays
+                Kartenebenen
               </Typography>
               <FormControlLabel
                 control={<Checkbox checked={showConnections} onChange={e => setShowConnections(e.target.checked)} size="small" />}
-                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Show Connections</Typography>}
+                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Verbindungen</Typography>}
                 sx={{ mt: 0, display: 'block' }}
               />
               <FormControlLabel
                 control={<Checkbox checked={showHeatmap} onChange={e => setShowHeatmap(e.target.checked)} size="small" />}
-                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Show Heatmap</Typography>}
+                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Heatmap</Typography>}
                 sx={{ mt: 0.25, display: 'block' }}
               />
               <FormControlLabel
                 control={<Checkbox checked={showEsriBoundaries} onChange={e => setShowEsriBoundaries(e.target.checked)} size="small" />}
-                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Boundaries & Places</Typography>}
+                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Grenzen & Orte</Typography>}
                 sx={{ mt: 0.25, display: 'block' }}
               />
               <FormControlLabel
                 control={<Checkbox checked={showEsriTransportation} onChange={e => setShowEsriTransportation(e.target.checked)} size="small" />}
-                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Roads & Railways</Typography>}
+                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Straßen & Schienen</Typography>}
                 sx={{ mt: 0.25, display: 'block' }}
               />
               <FormControlLabel
                 control={<Checkbox checked={showEsriTopo} onChange={e => setShowEsriTopo(e.target.checked)} size="small" />}
-                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Topography</Typography>}
+                label={<Typography sx={{ fontSize: '11px', color: '#000000' }}>Topografie</Typography>}
                 sx={{ mt: 0.25, display: 'block' }}
               />
               <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid #CCCCCC' }}>
                 <Typography variant="body2" sx={{ fontSize: '11px', fontWeight: 'bold', color: '#000000', mb: 0.5 }}>
-                  Overlay Transparency
+                  Deckkraft der Ebenen
                 </Typography>
                 <input
                   type="range"
@@ -408,7 +408,7 @@ function App() {
 
   return (
     <div className="hive-mind-app">
-      <div className="icon-container" onClick={() => setModalIsOpen(true)} title="Open Infrastructure Monitoring System">
+      <div className="icon-container" onClick={() => setModalIsOpen(true)} title="HIVE-MIND öffnen">
         <FaBrain size={60} color="#003366" />
       </div>
       <Modal
@@ -416,17 +416,17 @@ function App() {
         onRequestClose={handleRequestClose}
         className="hive-mind-modal"
         overlayClassName="hive-mind-overlay"
-        contentLabel="Infrastructure Monitoring System"
+        contentLabel="HIVE-MIND"
       >
         <div className="modal-header">
           <div className="modal-header-title">
             <h2>
-              Operations Console
+              HIVE-MIND
             </h2>
             <button className="close-btn" onClick={() => setModalIsOpen(false)}>×</button>
           </div>
           <div className="modal-header-subtitle">
-            System Operations Layer
+            Infrastrukturkarte mit simulierten Leitständen
           </div>
         </div>
         {Array.isArray(locations) && locations.some(l => l.status === 'critical') && (
@@ -443,8 +443,8 @@ function App() {
           {renderMainContent()}
         </div>
         <div className="modal-status-bar">
-          <span>Operator: Administrator | Status: CONNECTED</span>
-          <span>{displayedLocations.length} Assets | {new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</span>
+          <span>Simulation, keine echten Anlagen</span>
+          <span>{displayedLocations.length} Standorte | {new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</span>
         </div>
         {renderTerminal()}
       </Modal>

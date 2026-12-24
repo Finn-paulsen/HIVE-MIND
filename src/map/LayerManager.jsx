@@ -2,16 +2,16 @@ import { Checkbox, FormControlLabel, Paper, Typography } from '@mui/material';
 import { AUDIT_EVENTS, logEvent } from '../audit/auditLogger';
 
 const LAYERS = [
-  { key: 'airports', label: 'Airports', color: '#003366' },
-  { key: 'rail', label: 'Rail', color: '#666699' },
-  { key: 'banks', label: 'Banks', color: '#006600' },
-  { key: 'energy', label: 'Energy', color: '#FF8C00' },
-  { key: 'datacenters', label: 'Datacenters', color: '#336699' },
-  { key: 'power', label: 'Power', color: '#CC0000' },
-  { key: 'water', label: 'Water', color: '#0088CC' },
-  { key: 'hospital', label: 'Hospital', color: '#009966' },
-  { key: 'police', label: 'Police', color: '#444444' },
-  { key: 'military', label: 'Military', color: '#7A5C00' },
+  { key: 'airports', label: 'Flughäfen', color: '#003366' },
+  { key: 'rail', label: 'Bahn', color: '#666699' },
+  { key: 'banks', label: 'Banken', color: '#006600' },
+  { key: 'energy', label: 'Energie', color: '#FF8C00' },
+  { key: 'datacenters', label: 'Rechenzentren', color: '#336699' },
+  { key: 'power', label: 'Kraftwerke', color: '#CC0000' },
+  { key: 'water', label: 'Wasserwerke', color: '#0088CC' },
+  { key: 'hospital', label: 'Krankenhäuser', color: '#009966' },
+  { key: 'police', label: 'Polizei', color: '#444444' },
+  { key: 'military', label: 'Militär', color: '#7A5C00' },
 ];
 
 function isLayerEnabled(activeLayers, key) {
@@ -40,7 +40,7 @@ export function LayerManager({ activeLayers, onToggle }) {
       }}
     >
       <Typography sx={{ fontSize: '12px', fontWeight: 'bold', color: '#003366', mb: 1.5 }}>
-        Layer Manager
+        Standorttypen
       </Typography>
       {LAYERS.map(layer => (
         <FormControlLabel

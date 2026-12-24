@@ -51,10 +51,10 @@ export default function BaseTerminal({
 
   const getStatusLabel = () => {
     switch (status) {
-      case 'active': return 'ACTIVE';
-      case 'critical': return 'CRITICAL';
+      case 'active': return 'AKTIV';
+      case 'critical': return 'KRITISCH';
       case 'offline': return 'OFFLINE';
-      default: return 'UNKNOWN';
+      default: return 'UNBEKANNT';
     }
   };
 
@@ -63,7 +63,7 @@ export default function BaseTerminal({
       {/* Windows-style Header */}
       <div className="terminal-header">
         <h1 className="terminal-title">
-          Facility Control Panel - {title}
+          Leitstand - {title}
           <span className={`terminal-status-badge ${getStatusClass()}`}>
             {getStatusLabel()}
           </span>
@@ -98,14 +98,14 @@ export default function BaseTerminal({
       {/* Footer */}
       <div className="terminal-footer">
         <div className="terminal-system-info">
-          <span>Infrastructure Monitoring System v2.1</span>
+          <span>Simulierter Leitstand</span>
           <span>|</span>
           <span>Status: OK</span>
           <span>|</span>
-          <span>Last Update: {new Date().toLocaleTimeString()}</span>
+          <span>Stand: {new Date().toLocaleTimeString('de-DE')}</span>
         </div>
         <button className="terminal-close-btn" onClick={onClose}>
-          Close
+          Schließen
         </button>
       </div>
     </div>

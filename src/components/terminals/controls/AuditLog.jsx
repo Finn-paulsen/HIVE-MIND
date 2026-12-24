@@ -23,11 +23,11 @@ export default function AuditLog({ entries = [], maxEntries = 10 }) {
         fontFamily: 'Arial, Tahoma, sans-serif',
         color: '#003366'
       }}>
-        Activity Log
+        Protokoll
       </div>
       {displayEntries.length === 0 ? (
         <div style={{ color: '#666666', fontStyle: 'italic', padding: '8px' }}>
-          No recent activity
+          Keine Einträge
         </div>
       ) : (
         displayEntries.map((entry, index) => (

@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Box, Button, Chip, Divider, IconButton, LinearProgress, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import TerminalIcon from '@mui/icons-material/Terminal';
 import { AUDIT_EVENTS, logEvent } from '../audit/auditLogger';
+import { getCategoryLabel } from '../data/categoryLabels';
 import { simulatedDelay } from '../ui/delays';
 
 function getStatusMeta(status = 'active') {
   switch (status) {
-    case 'active': return { label: 'Active', color: '#006600', background: '#E8F5E9' };
-    case 'critical': return { label: 'Critical', color: '#CC0000', background: '#FDECEC' };
+    case 'active': return { label: 'Aktiv', color: '#006600', background: '#E8F5E9' };
+    case 'critical': return { label: 'Kritisch', color: '#CC0000', background: '#FDECEC' };
     case 'offline': return { label: 'Offline', color: '#666666', background: '#F5F5F5' };
-    default: return { label: 'Maintenance', color: '#CC6600', background: '#FFF3E0' };
+    default: return { label: 'Wartung', color: '#CC6600', background: '#FFF3E0' };
   }
 }
 
@@ -109,7 +109,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
         }}
       >
         <Typography sx={{ fontSize: '12px', fontWeight: 'bold', color: '#003366' }}>
-          Asset Detail
+          Standortdetails
         </Typography>
         <IconButton size="small" onClick={handleClose} sx={{ width: 24, height: 24 }}>
           <CloseIcon fontSize="small" />
@@ -119,7 +119,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
       <Box sx={{ p: 2, flex: 1 }}>
         {!open || !asset ? (
           <Typography sx={{ fontSize: '11px', color: '#666666', fontStyle: 'italic' }}>
-            Select an asset from the map or search results.
+            Wähle einen Standort auf der Karte oder über die Suche.
           </Typography>
         ) : loading ? (
           <>
@@ -137,7 +137,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
             </Typography>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 1.5 }}>
               <Chip
-                label={asset.category}
+                label={getCategoryLabel(asset.category)}
                 size="small"
                 sx={{ height: 22, borderRadius: 0, backgroundColor: '#E6F0FA', fontSize: '11px' }}
               />
@@ -156,16 +156,16 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
             </Box>
 
             <Typography sx={{ fontSize: '11px', mb: 0.75 }}>
-              <b>Coordinates:</b> {asset.coordinates[0].toFixed(4)}, {asset.coordinates[1].toFixed(4)}
+              <b>Koordinaten:</b> {asset.coordinates[0].toFixed(4)}, {asset.coordinates[1].toFixed(4)}
             </Typography>
             <Typography sx={{ fontSize: '11px', mb: 0.75 }}>
-              <b>Source:</b> {asset.source}
+              <b>Quelle:</b> {asset.source}
             </Typography>
             <Typography sx={{ fontSize: '11px', mb: 0.75 }}>
-              <b>Last Updated:</b> {new Date(asset.updatedAt).toLocaleString('en-GB')}
+              <b>Stand:</b> {new Date(asset.updatedAt).toLocaleString('de-DE')}
             </Typography>
             <Typography sx={{ fontSize: '11px', mb: 0.5 }}>
-              <b>Confidence:</b> {Math.round((asset.confidence || 0) * 100)}%
+              <b>Verlässlichkeit:</b> {Math.round((asset.confidence || 0) * 100)}%
             </Typography>
             <LinearProgress
               variant="determinate"
@@ -186,7 +186,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
 
             <Divider sx={{ my: 1.5 }} />
 
-            <Typography sx={{ fontSize: '11px', fontWeight: 'bold', mb: 1 }}>Tags</Typography>
+            <Typography sx={{ fontSize: '11px', fontWeight: 'bold', mb: 1 }}>Schlagwörter</Typography>
             <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mb: 1.5 }}>
               {(asset.tags || []).map(tag => (
                 <Chip
@@ -209,17 +209,7 @@ export function AssetDrawer({ asset, open, onClose, onOpenTerminal, isLoading = 
                 onClick={() => onOpenTerminal && onOpenTerminal(asset)}
                 sx={{ borderRadius: 0, fontSize: '11px', textTransform: 'none', borderColor: '#CCCCCC', color: '#003366', justifyContent: 'flex-start' }}
               >
-                Open Control Panel
-              </Button>
-              <Button
-                fullWidth
-                variant="contained"
-                size="small"
-                startIcon={<TerminalIcon />}
-                onClick={() => onOpenTerminal && onOpenTerminal(asset)}
-                sx={{ borderRadius: 0, fontSize: '11px', textTransform: 'none', backgroundColor: '#003366', justifyContent: 'flex-start' }}
-              >
-                Connect Terminal
+                Leitstand öffnen
               </Button>
             </Box>
           </>

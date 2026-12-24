@@ -43,7 +43,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
   const [auditLog, setAuditLog] = useState([
     {
       timestamp: new Date().toLocaleTimeString(),
-      message: 'Terminal session started',
+      message: 'Sitzung gestartet',
       user: 'Administrator',
       type: 'info'
     }
@@ -132,7 +132,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
     };
     setSavedState(state);
     setHasUnsavedChanges(false);
-    addLogEntry('Configuration saved successfully');
+    addLogEntry('Einstellungen gespeichert');
   };
 
   // Revert to saved state
@@ -146,7 +146,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
       setPowerOutput(savedState.powerOutput);
       setCircuitBreakers(savedState.circuitBreakers);
       setHasUnsavedChanges(false);
-      addLogEntry('Configuration reverted to last saved state', 'warning');
+      addLogEntry('Auf letzten gespeicherten Stand zurückgesetzt', 'warning');
     }
   };
 
@@ -171,7 +171,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
       grid3: false
     });
     setHasUnsavedChanges(true);
-    addLogEntry('EMERGENCY SHUTDOWN initiated', 'error');
+    addLogEntry('SCHNELLABSCHALTUNG ausgelöst', 'error');
   };
 
   const handleCircuitBreakerToggle = (breaker) => {
@@ -180,7 +180,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
       [breaker]: !prev[breaker]
     }));
     setHasUnsavedChanges(true);
-    addLogEntry(`Circuit breaker ${breaker} ${!circuitBreakers[breaker] ? 'engaged' : 'disengaged'}`);
+    addLogEntry(`Leistungsschalter ${breaker} ${!circuitBreakers[breaker] ? 'eingeschaltet' : 'ausgeschaltet'}`);
   };
 
   const handleControlRodChange = (newValue) => {
@@ -188,7 +188,7 @@ export default function PowerPlantTerminal({ location, onClose }) {
     setCoreTemp(tempForRods(newValue));
     setNeutronFlux(fluxForRods(newValue));
     setHasUnsavedChanges(true);
-    addLogEntry(`Control rod position set to ${newValue}%`);
+    addLogEntry(`Steuerstäbe auf ${newValue} % gestellt`);
   };
 
   const renderReactorControls = () => (

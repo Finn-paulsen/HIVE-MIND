@@ -58,7 +58,7 @@ export default function SaveRevertButtons({
           fontWeight: 'bold',
           fontFamily: 'Arial, Tahoma, sans-serif'
         }}>
-          ⚠ UNSAVED CHANGES
+          ⚠ NICHT GESPEICHERT
         </span>
       )}
       <button
@@ -68,9 +68,9 @@ export default function SaveRevertButtons({
           ...activeButtonStyle,
           opacity: (!hasChanges || disabled) ? 0.5 : 1
         }}
-        title={showSaveConfirm ? 'Click again to confirm' : 'Save changes'}
+        title={showSaveConfirm ? 'Zum Bestätigen erneut klicken' : 'Änderungen speichern'}
       >
-        {showSaveConfirm ? 'Confirm Save?' : 'Apply'}
+        {showSaveConfirm ? 'Wirklich speichern?' : 'Übernehmen'}
       </button>
       <button
         onClick={handleRevert}
@@ -79,9 +79,9 @@ export default function SaveRevertButtons({
           ...buttonStyle,
           opacity: (!hasChanges || disabled) ? 0.5 : 1
         }}
-        title={showRevertConfirm ? 'Click again to confirm' : 'Revert changes'}
+        title={showRevertConfirm ? 'Zum Bestätigen erneut klicken' : 'Änderungen verwerfen'}
       >
-        {showRevertConfirm ? 'Confirm Revert?' : 'Revert'}
+        {showRevertConfirm ? 'Wirklich verwerfen?' : 'Verwerfen'}
       </button>
     </div>
   );

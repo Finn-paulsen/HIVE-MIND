@@ -114,7 +114,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
         onClick={() => setExpanded(!expanded)}
       >
         <Typography variant="h6" sx={{ fontSize: '11px', fontWeight: 'bold', fontFamily: 'Arial, Tahoma, sans-serif', textTransform: 'uppercase' }}>
-          Facility Filter ({filteredCount} / {totalCount})
+          Standortfilter ({filteredCount} / {totalCount})
         </Typography>
         <IconButton size="small" sx={{ color: 'white', width: 20, height: 20 }}>
           {expanded ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
@@ -125,7 +125,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
         <Box sx={{ p: 1.5, backgroundColor: '#FFFFFF', display: 'grid', gridAutoFlow: 'column', gridTemplateRows: 'auto auto', gridAutoColumns: 'minmax(0, 1fr)', columnGap: 1.5, alignItems: 'center' }}>
           {/* Search Field */}
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
-            Search:
+            Suche:
           </Typography>
           <TextField
             fullWidth
@@ -140,12 +140,12 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
                 backgroundColor: '#FFFFFF'
               }
             }}
-            placeholder="e.g. Berlin, Munich..."
+            placeholder="z. B. Berlin, München"
           />
 
           {/* Building Type Filter */}
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
-            Building Type:
+            Gebäudetyp:
           </Typography>
           <FormControl fullWidth size="small">
             <Select
@@ -160,7 +160,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
                 backgroundColor: '#FFFFFF'
               }}
               renderValue={(selected) => {
-                if (selected.length === 0) return <em style={{ color: '#666666' }}>All Types</em>;
+                if (selected.length === 0) return <em style={{ color: '#666666' }}>Alle Typen</em>;
                 return selected.map(value => 
                   BUILDING_TYPES.find(t => t.value === value)?.label || value
                 ).join(', ');
@@ -177,7 +177,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
 
           {/* Status Filter */}
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
-            Operational Status:
+            Status:
           </Typography>
           <FormControl fullWidth size="small">
             <Select
@@ -192,7 +192,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
                 backgroundColor: '#FFFFFF'
               }}
               renderValue={(selected) => {
-                if (selected.length === 0) return <em style={{ color: '#666666' }}>All Status</em>;
+                if (selected.length === 0) return <em style={{ color: '#666666' }}>Alle Status</em>;
                 return selected.map(value => 
                   STATUS_OPTIONS.find(s => s.value === value)?.label || value
                 ).join(', ');
@@ -209,7 +209,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
 
           {/* Country Filter */}
           <Typography variant="body2" sx={{ mb: 0.5, fontSize: '11px', fontWeight: 'bold', color: '#000000' }}>
-            Region:
+            Land:
           </Typography>
           <FormControl fullWidth size="small">
             <Select
@@ -224,7 +224,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
                 backgroundColor: '#FFFFFF'
               }}
               renderValue={(selected) => {
-                if (selected.length === 0) return <em style={{ color: '#666666' }}>All Regions</em>;
+                if (selected.length === 0) return <em style={{ color: '#666666' }}>Alle Länder</em>;
                 return selected.map(value => 
                   COUNTRY_OPTIONS.find(c => c.value === value)?.label || value
                 ).join(', ');
@@ -261,7 +261,7 @@ export function FilterPanel({ filters, onFilterChange, totalCount, filteredCount
                 }
               }}
             >
-              Reset All
+              Zurücksetzen
             </Button>
           )}
         </Box>

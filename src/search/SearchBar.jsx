@@ -11,14 +11,9 @@ import {
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import { AUDIT_EVENTS, logEvent } from '../audit/auditLogger';
+import { getCategoryLabel } from '../data/categoryLabels';
 import { parseCoordinates } from './coordinateParser';
 import { useHiveStore } from '../state/hive';
-
-function formatTypeLabel(type) {
-  return String(type || 'other')
-    .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, match => match.toUpperCase());
-}
 
 function matchesAsset(asset, query) {
   const lowerQuery = query.toLowerCase();
@@ -95,7 +90,7 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
     return parsed
       ? {
           kind: 'coordinate',
-          label: `Navigate to ${parsed.lat.toFixed(4)}, ${parsed.lon.toFixed(4)}`,
+          label: `Gehe zu ${parsed.lat.toFixed(4)}, ${parsed.lon.toFixed(4)}`,
           value: parsed,
         }
       : null;
@@ -268,7 +263,7 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
         onChange={handleChange}
         onFocus={() => setDropdownOpen(Boolean(inputValue.trim()))}
         onKeyDown={handleKeyDown}
-        placeholder="Search assets, tags, IATA/ICAO codes, or coordinates"
+        placeholder="Name, Schlagwort, IATA/ICAO-Code oder Koordinaten"
         sx={{
           '& .MuiOutlinedInput-root': {
             borderRadius: 0,
@@ -314,11 +309,11 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
         >
           {loading ? (
             <Typography sx={{ p: 1.5, fontSize: '11px', color: '#666666' }}>
-              Searching…
+              Suche…
             </Typography>
           ) : flatOptions.length === 0 ? (
             <Typography sx={{ p: 1.5, fontSize: '11px', color: '#666666' }}>
-              No matching assets or coordinates.
+              Keine Treffer.
             </Typography>
           ) : (
             <>
@@ -353,7 +348,7 @@ export function SearchBar({ onSelectAsset, onSelectCoordinates, assets = [] }) {
                       borderBottom: '1px solid #EEEEEE',
                     }}
                   >
-                    {formatTypeLabel(group.category)}
+                    {getCategoryLabel(group.category)}
                   </Typography>
                   {group.items.map(asset => {
                     const flatIndex = assetIndexMap.get(asset.id) ?? -1;
